@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prendre rendez-vous · Cindy Pantoustier</title>
+  <meta name="description" content="Réservez votre soin en ligne avec Cindy Pantoustier à Vinon-sur-Verdon, ou posez votre question grâce au formulaire de contact.">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Prendre rendez-vous · Cindy Pantoustier">
+  <meta property="og:description" content="Réservez votre soin en ligne avec Cindy Pantoustier à Vinon-sur-Verdon, ou posez votre question grâce au formulaire de contact.">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Montserrat:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <a class="brand__link" href="index.html" aria-label="Cindy Pantoustier — accueil">
+      <p class="brand__name">Cindy Pantoustier</p>
+    </a>
+    <p class="brand__tagline">Massages <span class="sep" aria-hidden="true">|</span> Rituels bien-être <span class="sep" aria-hidden="true">|</span> Fleurs de Bach</p>
+  </header>
+
+  <nav class="site-nav" aria-label="Navigation principale">
+    <div class="site-nav__inner">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+        <span class="nav-toggle__label">Menu</span>
+      </button>
+      <ul class="nav-list" id="menu-principal">
+        <li><a href="index.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>Accueil</a></li>
+        <li><a href="massages.html">Massages</a></li>
+        <li><a href="fleurs-de-bach.html">Fleurs de Bach</a></li>
+        <li><a href="art-du-soin.html">L’Art du Soin</a></li>
+      </ul>
+      <a class="btn nav-reserve" href="reserver.html" aria-current="page">Réserver</a>
+    </div>
+  </nav>
+
+  <main id="contenu">
+
+    <header class="page-head">
+      <h1 class="page-head__title">Prendre rendez-vous</h1>
+      <p class="page-head__intro">Je vous invite à consulter les disponibilités et à choisir le moment qui vous conviendra pour votre prochain soin.</p>
+    </header>
+
+    <!-- Calendrier Calendly intégré -->
+    <section class="container container--narrow" aria-label="Calendrier de réservation">
+      <div class="calendly-inline-widget" data-url="https://calendly.com/cindynaturo?background_color=ffffff&text_color=514139&primary_color=754a32"></div>
+      <p class="calendly-fallback">Le calendrier ne s’affiche pas ? <a href="https://calendly.com/cindynaturo" target="_blank" rel="noopener">Ouvrir la prise de rendez-vous dans un nouvel onglet</a></p>
+    </section>
+
+    <hr class="rule-short">
+
+    <!-- Formulaire de contact (EmailJS) -->
+    <section class="container container--text contact" aria-labelledby="titre-contact">
+      <h2 class="section-title" id="titre-contact">Une question avant votre rendez-vous ?</h2>
+      <p>Pour toute question concernant les soins proposés ou pour une demande particulière, vous pouvez m’adresser un message à l’aide du formulaire ci-dessous. Je prendrai le temps de vous répondre personnellement.</p>
+
+      <form class="contact-form" id="contact-form" novalidate>
+        <p class="form-note">Tous les champs sont obligatoires.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Nom</label>
+            <input id="name" name="name" type="text" autocomplete="family-name" required maxlength="80">
+          </div>
+          <div class="field">
+            <label for="firstname">Prénom</label>
+            <input id="firstname" name="firstname" type="text" autocomplete="given-name" required maxlength="80">
+          </div>
+          <div class="field">
+            <label for="email">Adresse e-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="150">
+          </div>
+          <div class="field">
+            <label for="tel">Téléphone</label>
+            <input id="tel" name="tel" type="tel" autocomplete="tel" required pattern="[0-9 \.\+\(\)\-]{10,20}" maxlength="20">
+          </div>
+          <div class="field field--full">
+            <label for="message">Votre message</label>
+            <textarea id="message" name="message" required maxlength="3000"></textarea>
+          </div>
+          <!-- Champ piège anti-spam : invisible pour les visiteurs, ne pas supprimer -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="hp_verif">Ne pas remplir ce champ</label>
+            <input id="hp_verif" name="hp_verif" type="text" tabindex="-1" autocomplete="one-time-code" data-lpignore="true" data-1p-ignore>
+          </div>
+        </div>
+
+        <p class="form-privacy">Les informations saisies sont utilisées uniquement pour répondre à votre demande et ne sont jamais transmises à des tiers à des fins commerciales. Pour en savoir plus sur leur traitement et vos droits, consultez la page <a href="mentions-legales.html#confidentialite">Informations légales &amp; confidentialité</a>.</p>
+
+        <div class="form-actions">
+          <button class="btn" type="submit">Envoyer mon message</button>
+        </div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- Confirmation affichée à la place du formulaire après l'envoi -->
+      <div class="form-success" id="form-success" tabindex="-1" role="status" aria-live="polite" hidden>
+        <svg class="form-success__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M15.5 24.5l6 6 11-12"/></svg>
+        <h3 class="form-success__title">Votre message a bien été envoyé</h3>
+        <p>Merci pour votre message. Je vous réponds personnellement dans les meilleurs délais.</p>
+        <button class="link-gold form-success__again" type="button">Envoyer un autre message</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="footer__address">
+        <p class="footer__name">Cindy Pantoustier</p>
+        <address>93, chemin du Colombier<br>83560 Vinon-sur-Verdon</address>
+      </div>
+      <p class="footer__phone"><a href="tel:+33618010504">06 18 01 05 04</a></p>
+      <p class="footer__legal"><a href="mentions-legales.html">Mentions légales</a></p>
+      <div class="footer__social">
+        <a href="https://www.instagram.com/cindy_naturo/?hl=fr" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
+        <a href="https://www.facebook.com/people/Cindy-Pantoustier-Naturopathe/100085082745386/" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.5l.5-3.5h-3V9a.5.5 0 0 1 .5-.5Z"/></svg></a>
+      </div>
+      <p class="footer__cta"><a class="btn" href="reserver.html">Réserver</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=6" defer></script>
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" defer></script>
+  <script src="js/contact.js?v=6" defer></script>
+</body>
+</html>

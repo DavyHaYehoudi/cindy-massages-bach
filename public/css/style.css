@@ -1,0 +1,500 @@
+/* ==========================================================================
+   Cindy Pantoustier — Feuille de style principale
+   Inspiration : maquette « Les Fleurs de Bach – harmonie florale »
+   Charte : tons très clairs · Cormorant Garamond + Montserrat · aucun dégradé
+   Les photos étant verticales (format téléphone), les cadres sont pensés
+   en portrait pour montrer la scène entière, sans effet « zoomé ».
+   ========================================================================== */
+
+/* ---------- 1. Variables de la charte ---------- */
+:root {
+  /* Couleurs */
+  --c-white: #FFFFFF;
+  --c-bg: #FFFFFF;           /* Fond général : blanc */
+  --c-tint: #F5EEE8;         /* Bandeaux clairs (ouverture, flacon) */
+  --c-brown: #514139;        /* Texte principal / titres */
+  --c-brown-soft: #74665D;   /* Texte secondaire */
+  --c-beige: #D8C8B9;        /* Séparateurs */
+  --c-gold: #B69A70;         /* Détails : pictogrammes, traits fins */
+  --c-rose: #EADAD5;         /* Touches ponctuelles */
+  --c-cta: #754A32;          /* Boutons */
+  --c-cta-hover: #5F3B28;
+  --c-error: #8A3B2A;
+
+  /* Typographies */
+  --f-serif: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  --f-sans: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+
+  /* Mise en page */
+  --container: 1360px;
+  --gutter: clamp(18px, 3.4vw, 48px);
+  --radius: 10px;
+
+  /* Transitions (200 à 300 ms) */
+  --ease: 250ms ease;
+
+  /* Cadrage des photos portrait (point focal vertical) */
+  --focus: 50% 35%;
+  --hero-focus: 50% 50%;     /* cadrage de la vidéo d'accueil (horizontal vertical) */
+  --banner-focus: 70% 50%;   /* cadrage du bandeau Fleurs de Bach */
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-brown);
+  font-family: var(--f-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, video { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; transition: color var(--ease), border-color var(--ease), background-color var(--ease); }
+h1, h2, h3, p, figure { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+address { font-style: normal; }
+button { font: inherit; }
+:focus-visible { outline: 1px solid var(--c-gold); outline-offset: 4px; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  background: var(--c-brown); color: #fff; padding: 8px 14px; font-size: 13px;
+}
+.skip-link:focus { top: 12px; }
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.container--wide   { max-width: calc(1200px + 2 * var(--gutter)); }
+.container--medium { max-width: calc(1120px + 2 * var(--gutter)); }
+.container--narrow { max-width: calc(900px + 2 * var(--gutter)); }
+.container--text   { max-width: calc(660px + 2 * var(--gutter)); }
+
+/* Cadre photo : coins arrondis, fond neutre pendant le chargement */
+.media { overflow: hidden; border-radius: var(--radius); background: var(--c-tint); }
+.media img, .media video { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); }
+
+/* ---------- 3. Typographie commune ---------- */
+.section-title {
+  font-family: var(--f-serif); font-weight: 500;
+  font-size: clamp(28px, 2.7vw, 36px); line-height: 1.15;
+  color: var(--c-brown);
+}
+/* Titre encadré de deux filets (maquette) */
+.title-lined { display: flex; align-items: center; gap: 28px; text-align: center; }
+.title-lined::before, .title-lined::after { content: ""; flex: 1; height: 1px; background: var(--c-beige); }
+.accroche {
+  font-family: var(--f-serif); font-style: italic; font-weight: 400;
+  font-size: clamp(22px, 2.1vw, 27px); line-height: 1.3;
+  color: var(--c-brown-soft);
+}
+.short-rule { display: block; width: 110px; height: 1px; margin: 20px 0; background: var(--c-beige); }
+
+/* ---------- 4. Boutons & liens ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 42px; min-width: 120px; padding: 0 28px;
+  border: 0; border-radius: 24px;
+  background: var(--c-cta); color: #fff;
+  font-family: var(--f-sans); font-weight: 500; font-size: 12.5px; letter-spacing: .5px; line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--ease);
+}
+.btn:hover { background: var(--c-cta-hover); color: #fff; }
+.btn[disabled] { opacity: .6; cursor: wait; }
+.btn__arrow { transition: transform var(--ease); }
+.btn:hover .btn__arrow { transform: translateX(3px); }
+
+.link-gold {
+  display: inline-block;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--c-gold);
+  font-weight: 500; font-size: 13px; letter-spacing: .3px;
+  color: var(--c-brown);
+}
+.link-gold:hover { color: var(--c-gold); }
+
+/* ---------- 5. En-tête ---------- */
+.site-header { padding: 34px var(--gutter) 0; text-align: center; background: var(--c-bg); }
+.brand__link { display: inline-block; }
+.brand__name {
+  font-family: var(--f-serif); font-weight: 500;
+  font-size: 42px; line-height: 1; letter-spacing: .2px;
+  color: var(--c-brown);
+}
+.brand__tagline {
+  margin-top: 10px;
+  font-weight: 500; font-size: 11px; line-height: 1.4; letter-spacing: 2.3px;
+  text-transform: uppercase; color: var(--c-brown);
+}
+.brand__tagline .sep { margin-inline: 4px; }
+
+.site-nav {
+  position: sticky; top: 0; z-index: 50;
+  margin-top: 20px;
+  background: var(--c-bg);
+  border-bottom: 1px solid rgba(216, 200, 185, .55);
+}
+.site-nav__inner {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 62px; padding-inline: var(--gutter);
+}
+.nav-list { display: flex; align-items: center; gap: 55px; }
+.nav-list a {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 0; border-bottom: 1px solid transparent;
+  font-size: 13.5px; line-height: 1.4; color: var(--c-brown);
+}
+.nav-list a:hover { color: var(--c-gold); }
+.nav-list a[aria-current="page"] { border-bottom-color: var(--c-gold); }
+.nav-icon { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.nav-reserve { margin-left: 55px; min-height: 40px; }
+.nav-toggle { display: none; }
+
+/* ---------- 6. Bandeau d'ouverture des pages (texte à gauche, photo à droite) ---------- */
+.opening { background: var(--c-tint); }
+.opening__inner {
+  display: grid; grid-template-columns: 1fr minmax(0, 420px); align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+  padding-block: clamp(40px, 5vw, 64px);
+}
+.opening__title {
+  font-family: var(--f-serif); font-weight: 500;
+  font-size: clamp(40px, 4.4vw, 56px); line-height: 1.08;
+}
+.opening__intro { max-width: 520px; margin-top: 22px; font-size: 15px; line-height: 1.8; color: var(--c-brown-soft); }
+.opening__media { aspect-ratio: 2 / 3; }
+
+/* ---------- 7. Accueil ---------- */
+/* Vidéo en bandeau pleine largeur */
+.hero__media {
+  position: relative; overflow: hidden;
+  display: flex; justify-content: center;
+  width: 100%; height: clamp(420px, 78vh, 760px);
+  background-color: var(--c-brown); background-size: cover; background-position: center;
+}
+/* Vidéo entière, sans recadrage */
+.hero__video { position: relative; height: 100%; width: auto; max-width: 100%; aspect-ratio: 9 / 16; object-fit: contain; }
+/* Côtés : copie floutée et assombrie de la vidéo */
+.hero__backdrop {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: var(--hero-focus);
+  filter: blur(26px) brightness(.8); transform: scale(1.12);
+}
+.hero__video.is-hidden { visibility: hidden; }
+.intro { margin-top: clamp(52px, 6vw, 80px); text-align: center; }
+.intro .short-rule { margin-inline: auto; }
+.intro .intro__text { margin-inline: auto; }
+.intro + .services { margin-top: clamp(48px, 6vw, 72px); }
+.intro__signature {
+  font-family: var(--f-serif); font-weight: 400;
+  font-size: clamp(38px, 4.4vw, 58px); line-height: 1.1;
+  color: var(--c-brown);
+}
+.intro__text { max-width: 480px; font-size: 15px; line-height: 1.75; color: var(--c-brown-soft); }
+
+.services-title { margin-top: clamp(56px, 7vw, 88px); }
+.services { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 34px; }
+.service-card {
+  position: relative; display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden; border-radius: var(--radius);
+  background: var(--c-beige); color: #fff;
+}
+.service-card img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); transition: transform 300ms ease; }
+.service-card__veil { position: absolute; inset: 0; background: rgba(40, 30, 25, .30); transition: background-color 300ms ease; }
+.service-card__content {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px; text-align: center;
+}
+.service-card__phrase { font-family: var(--f-serif); font-weight: 500; font-size: 27px; line-height: 1.15; }
+.service-card__rule { width: 38px; height: 1px; margin: 14px 0; background: var(--c-gold); }
+.service-card__label { font-family: var(--f-sans); font-weight: 500; font-size: 12px; line-height: 1.4; letter-spacing: 2px; text-transform: uppercase; }
+.service-card:hover img { transform: scale(1.02); }
+.service-card:hover .service-card__veil { background: rgba(40, 30, 25, .36); }
+
+.rule-wide { width: 93%; max-width: var(--container); height: 1px; margin: 48px auto 34px; border: 0; background: var(--c-beige); }
+
+.home-art { display: grid; grid-template-columns: minmax(0, 400px) 1fr; align-items: center; gap: clamp(32px, 6vw, 80px); }
+.home-art__media { aspect-ratio: 4 / 5; }
+.home-art__title { font-family: var(--f-serif); font-weight: 500; font-size: 36px; line-height: 1.15; }
+.home-art__text p { max-width: 420px; margin-top: 14px; font-size: 14.5px; line-height: 1.75; color: var(--c-brown-soft); }
+.home-art__text .link-gold { margin-top: 22px; }
+
+.engagements { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 40px; margin-top: 56px; }
+.engagement { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.engagement + .engagement::before { content: ""; position: absolute; left: -20px; top: 6px; width: 1px; height: 80px; background: var(--c-beige); }
+.engagement__icon { width: 42px; height: 42px; fill: none; stroke: var(--c-gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.engagement__title { margin-top: 14px; font-family: var(--f-serif); font-weight: 500; font-size: 20px; line-height: 1.2; }
+.engagement__text { max-width: 220px; margin-top: 8px; font-size: 12.5px; line-height: 1.5; color: var(--c-brown-soft); }
+
+/* ---------- 8. Page Massages ---------- */
+.soins { display: flex; flex-direction: column; gap: clamp(64px, 8vw, 104px); margin-top: clamp(64px, 8vw, 96px); }
+.soin { display: grid; grid-template-columns: minmax(0, 420px) 1fr; align-items: center; gap: clamp(32px, 6vw, 88px); }
+.soin--reverse { grid-template-columns: 1fr minmax(0, 420px); }
+.soin--reverse .soin__media { order: 2; }
+.soin__media { aspect-ratio: 3 / 4; }
+.soin__title { font-family: var(--f-serif); font-weight: 500; font-size: clamp(30px, 2.8vw, 36px); line-height: 1.15; }
+.soin__meta { margin-top: 10px; font-weight: 500; font-size: 13px; letter-spacing: .3px; color: var(--c-brown); }
+.soin__meta .dot { margin-inline: 6px; color: var(--c-gold); }
+.soin__price, .booking-block__meta span { white-space: nowrap; }
+.soin__desc { max-width: 500px; margin-top: 18px; font-size: 14.5px; line-height: 1.8; color: var(--c-brown-soft); }
+.soin__fit { max-width: 500px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--c-beige); }
+.soin__fit-title { font-family: var(--f-serif); font-weight: 500; font-size: 21px; line-height: 1.2; }
+.soin__fit ul { margin-top: 6px; }
+.soin__fit li { position: relative; margin-top: 8px; padding-left: 18px; font-size: 13.5px; line-height: 1.6; color: var(--c-brown-soft); }
+.soin__fit li::before { content: "–"; position: absolute; left: 0; color: var(--c-gold); }
+.soin__text .link-gold { margin-top: 26px; }
+
+/* Bloc de réservation en bas de page (maquette) */
+.booking-block { margin-top: clamp(72px, 9vw, 110px); padding-block: clamp(44px, 6vw, 64px); background: var(--c-tint); text-align: center; }
+.booking-block .accroche { margin-top: 8px; font-size: clamp(19px, 1.7vw, 22px); }
+.booking-block__meta { display: flex; justify-content: center; align-items: center; gap: 28px; margin-top: 22px; font-size: 14px; color: var(--c-brown); }
+.booking-block__meta span { display: inline-flex; align-items: center; gap: 10px; }
+.booking-block__meta svg { width: 26px; height: 26px; fill: none; stroke: var(--c-cta); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.booking-block__meta .sep { width: 1px; height: 34px; background: var(--c-beige); }
+.booking-block .btn { margin-top: 26px; }
+
+/* ---------- 9. Page Fleurs de Bach ---------- */
+.split { display: grid; grid-template-columns: 1.1fr 1px 1fr; gap: clamp(28px, 4vw, 60px); margin-top: clamp(56px, 7vw, 84px); }
+.split__divider { background: var(--c-beige); }
+.split p { margin-top: 16px; font-size: 14.5px; line-height: 1.8; color: var(--c-brown-soft); }
+.reasons { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 26px; margin-top: 24px; }
+.reasons__divider { background: var(--c-beige); }
+.reasons__title { font-family: var(--f-sans); font-weight: 500; font-size: 13px; line-height: 1.5; color: var(--c-brown); }
+.reasons ul { margin-top: 10px; }
+.reasons li { position: relative; margin-top: 6px; padding-left: 16px; font-size: 13px; line-height: 1.55; color: var(--c-brown-soft); }
+.reasons li::before { content: "–"; position: absolute; left: 0; color: var(--c-gold); }
+
+/* Bandeau photographique pleine largeur */
+.banner { position: relative; display: flex; align-items: center; min-height: clamp(300px, 46vh, 480px); overflow: hidden; background: var(--c-tint); }
+.banner__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--banner-focus); }
+.banner__inner { position: relative; width: 100%; }
+.banner__text { max-width: 460px; padding-block: 48px; }
+.banner .short-rule { background: var(--c-gold); }
+
+/* Les étapes de votre accompagnement */
+.steps-section { margin-top: clamp(96px, 11vw, 150px); }
+.steps-layout { display: grid; grid-template-columns: 1fr minmax(0, 380px); align-items: center; gap: clamp(40px, 7vw, 110px); margin-top: clamp(44px, 5vw, 64px); }
+.steps { counter-reset: none; }
+.step { display: grid; grid-template-columns: 56px 1fr; align-items: baseline; }
+.step + .step { margin-top: clamp(30px, 3.4vw, 42px); padding-top: clamp(30px, 3.4vw, 42px); border-top: 1px solid var(--c-beige); }
+.step__num { font-family: var(--f-serif); font-weight: 400; font-size: 22px; line-height: 1; letter-spacing: 1px; color: var(--c-gold); }
+.step__title { font-family: var(--f-serif); font-weight: 500; font-size: clamp(22px, 2vw, 25px); line-height: 1.2; color: var(--c-brown); }
+.step__text { max-width: 520px; margin-top: 10px; font-size: 14.5px; line-height: 1.8; color: var(--c-brown); }
+.steps__media { aspect-ratio: 3 / 4; }
+.steps-section + .booking-block { margin-top: clamp(96px, 11vw, 140px); }
+
+/* ---------- 10. Page L'Art du Soin ---------- */
+.page-head { text-align: center; padding: clamp(52px, 7vw, 84px) var(--gutter) clamp(30px, 4vw, 44px); }
+.page-head__title { font-family: var(--f-serif); font-weight: 500; font-size: clamp(40px, 4.4vw, 56px); line-height: 1.1; }
+.page-head__intro { max-width: 600px; margin: 16px auto 0; font-size: 15px; line-height: 1.75; color: var(--c-brown-soft); }
+.page-head .short-rule { margin-inline: auto; }
+
+.story { display: grid; grid-template-columns: minmax(0, 440px) 1fr; align-items: center; gap: clamp(32px, 6vw, 96px); }
+.story + .story { margin-top: clamp(56px, 7vw, 96px); }
+.story--reverse { grid-template-columns: 1fr minmax(0, 440px); }
+.story--reverse .story__media { order: 2; }
+.story__media { aspect-ratio: 2 / 3; }
+.story__text p { max-width: 520px; font-size: 15.5px; line-height: 1.9; color: var(--c-brown-soft); }
+.story__text p + p { margin-top: 1.5em; }
+
+.discover { margin-top: clamp(66px, 8vw, 98px); text-align: center; }
+.discover__rule { width: 60px; height: 1px; margin: 0 auto 34px; border: 0; background: var(--c-gold); }
+.discover__label { font-weight: 500; font-size: 11px; letter-spacing: 2.2px; text-transform: uppercase; color: var(--c-brown-soft); }
+.discover__links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px 48px; margin-top: 18px; }
+.discover__links a { padding-bottom: 4px; border-bottom: 1px solid var(--c-gold); font-family: var(--f-serif); font-weight: 500; font-size: 25px; line-height: 1.2; }
+.discover__links a:hover { color: var(--c-gold); }
+
+/* ---------- 11. Page Réserver ---------- */
+.calendly-wrap { overflow: hidden; border-radius: var(--radius); background: var(--c-white); }
+.calendly-inline-widget { min-width: 320px; height: 740px; }
+.calendly-fallback { margin-top: 14px; text-align: center; font-size: 12.5px; color: var(--c-brown-soft); }
+.calendly-fallback a { text-decoration: underline; text-decoration-color: var(--c-gold); text-underline-offset: 3px; }
+
+.rule-short { width: 80px; height: 1px; margin: clamp(56px, 7vw, 84px) auto; border: 0; background: var(--c-gold); }
+.contact { text-align: center; }
+.contact > p { max-width: 620px; margin: 14px auto 0; font-size: 14.5px; line-height: 1.75; color: var(--c-brown-soft); }
+.contact-form { margin-top: 34px; text-align: left; }
+.form-note { font-size: 12px; color: var(--c-brown-soft); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; margin-top: 18px; }
+.field--full { grid-column: 1 / -1; }
+.field label { display: block; margin-bottom: 4px; font-weight: 500; font-size: 12px; letter-spacing: .5px; color: var(--c-brown); }
+.field input, .field textarea {
+  width: 100%; padding: 10px 2px;
+  border: 0; border-bottom: 1px solid var(--c-beige); border-radius: 0;
+  background: transparent;
+  font: 400 14.5px/1.5 var(--f-sans); color: var(--c-brown);
+  transition: border-color var(--ease);
+  -webkit-appearance: none; appearance: none;
+}
+.field textarea { min-height: 150px; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; border-bottom-color: var(--c-brown); }
+.field input:user-invalid, .field textarea:user-invalid { border-bottom-color: var(--c-error); }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-privacy { margin-top: 24px; font-size: 12px; line-height: 1.65; color: var(--c-brown-soft); }
+.form-privacy a { text-decoration: underline; text-decoration-color: var(--c-gold); text-underline-offset: 3px; }
+.form-actions { margin-top: 28px; text-align: center; }
+.form-status { min-height: 1.6em; margin-top: 18px; text-align: center; font-size: 13.5px; }
+.form-status.is-success { color: var(--c-brown); }
+.form-status.is-error { color: var(--c-error); }
+
+/* Confirmation d'envoi */
+.form-success {
+  margin-top: 34px; padding: clamp(36px, 5vw, 56px) clamp(22px, 4vw, 48px);
+  border-radius: var(--radius); background: var(--c-tint); text-align: center;
+}
+.form-success:focus { outline: none; }
+.form-success[hidden] { display: none; }
+.form-success__icon { width: 48px; height: 48px; margin: 0 auto; fill: none; stroke: var(--c-gold); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.form-success__title { margin-top: 16px; font-family: var(--f-serif); font-weight: 500; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.2; }
+.form-success p { max-width: 460px; margin: 12px auto 0; font-size: 14.5px; line-height: 1.75; color: var(--c-brown-soft); }
+.form-success__again { margin-top: 24px; background: none; border-top: 0; border-left: 0; border-right: 0; cursor: pointer; }
+
+/* ---------- 12. Mentions légales ---------- */
+.legal h2 { margin-top: 46px; font-family: var(--f-serif); font-weight: 500; font-size: 26px; line-height: 1.2; }
+.legal h3 { margin-top: 22px; font-weight: 500; font-size: 14px; color: var(--c-brown); }
+.legal p, .legal li { margin-top: 10px; font-size: 14px; line-height: 1.8; color: var(--c-brown-soft); }
+.legal ul { padding-left: 18px; list-style: "– "; }
+.legal a { text-decoration: underline; text-decoration-color: var(--c-gold); text-underline-offset: 3px; }
+
+/* ---------- 13. Pied de page ---------- */
+.site-footer { margin-top: clamp(44px, 5vw, 54px); border-top: 1px solid var(--c-beige); background: var(--c-bg); color: var(--c-brown-soft); font-size: 12.5px; line-height: 1.6; }
+.booking-block + .site-footer, main:has(> .booking-block:last-child) + .site-footer { margin-top: 0; }
+.site-footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-block: 34px; }
+.footer__name { font-weight: 500; color: var(--c-brown); }
+.site-footer a:not(.btn):hover { color: var(--c-gold); }
+.footer__social { display: flex; align-items: center; gap: 18px; }
+.footer__social a { display: inline-flex; padding: 4px; }
+.footer__social svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- 14. Apparition douce au défilement ---------- */
+.js .reveal { opacity: 0; transform: translateY(10px); transition: opacity 450ms ease, transform 450ms ease; }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+/* Tablette */
+@media (max-width: 1024px) {
+  .brand__name { font-size: 36px; }
+  .nav-list { gap: 34px; }
+  .nav-reserve { margin-left: 34px; }
+  .home-art__title { font-size: 32px; }
+  .engagements { column-gap: 28px; }
+  .engagement + .engagement::before { left: -14px; }
+  .steps-layout { grid-template-columns: 1fr minmax(0, 300px); }
+  .site-footer__inner { flex-wrap: wrap; justify-content: center; gap: 20px 40px; text-align: center; }
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .site-header { padding-top: 24px; }
+  .brand__name { font-size: 31px; }
+  .brand__tagline { margin-top: 8px; font-size: 9px; letter-spacing: 1.8px; }
+  .brand__tagline .sep { margin-inline: 2px; }
+
+  .site-nav { margin-top: 14px; }
+  .site-nav__inner { justify-content: space-between; min-height: 58px; }
+  .nav-toggle {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 10px 4px; border: 0; background: none;
+    color: var(--c-brown); font-weight: 500; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer;
+  }
+  .nav-toggle__bars, .nav-toggle__bars::before, .nav-toggle__bars::after {
+    display: block; width: 22px; height: 1px; background: currentColor; transition: transform var(--ease), background-color var(--ease);
+  }
+  .nav-toggle__bars { position: relative; }
+  .nav-toggle__bars::before, .nav-toggle__bars::after { content: ""; position: absolute; left: 0; }
+  .nav-toggle__bars::before { top: -6px; }
+  .nav-toggle__bars::after { top: 6px; }
+  .site-nav.is-open .nav-toggle__bars { background: transparent; }
+  .site-nav.is-open .nav-toggle__bars::before { transform: translateY(6px) rotate(45deg); }
+  .site-nav.is-open .nav-toggle__bars::after { transform: translateY(-6px) rotate(-45deg); }
+  .nav-list {
+    position: absolute; left: 0; right: 0; top: 100%;
+    display: none; flex-direction: column; gap: 0;
+    padding: 6px 0 14px;
+    border-bottom: 1px solid var(--c-beige);
+    background: var(--c-bg);
+  }
+  .site-nav.is-open .nav-list { display: flex; }
+  .nav-list a { padding: 13px 0; font-size: 14px; }
+  .nav-reserve { margin-left: 0; min-width: 112px; min-height: 38px; }
+
+  /* Accueil */
+  .hero__media { height: 78vh; min-height: 420px; }
+  .intro { margin-top: 40px; }
+  .intro__signature { font-size: 38px; }
+  .intro__text { font-size: 14px; }
+
+  /* Fleurs de Bach : bandeau et étapes */
+  .banner { display: block; min-height: 0; background: var(--c-bg); }
+  .banner__img { position: static; height: 230px; }
+  .banner__text { max-width: none; padding-block: 34px 0; }
+  .steps-layout { grid-template-columns: 1fr; gap: 40px; }
+  .steps__media { max-width: 420px; width: 100%; margin-inline: auto; aspect-ratio: 4 / 5; }
+  .step { grid-template-columns: 44px 1fr; }
+
+  .opening__inner { grid-template-columns: 1fr; gap: 28px; padding-block: 34px 40px; }
+  .opening__media { order: -1; aspect-ratio: 4 / 5; }
+
+  .services { grid-template-columns: 1fr; gap: 16px; margin-top: 26px; }
+  .rule-wide { margin: 40px auto 28px; }
+  .home-art { grid-template-columns: 1fr; gap: 20px; }
+  .engagements { grid-template-columns: 1fr 1fr; row-gap: 38px; column-gap: 24px; margin-top: 44px; }
+  .engagement::before { left: -12px !important; }
+  .engagement:nth-of-type(odd)::before { display: none; }
+
+  .soin, .soin--reverse, .story, .story--reverse, .flacon__inner { grid-template-columns: 1fr; gap: 24px; }
+  .soin--reverse .soin__media, .story--reverse .story__media { order: 0; }
+  .soin__media, .story__media { aspect-ratio: 4 / 5; }
+
+  .split { grid-template-columns: 1fr; }
+  .split__divider { height: 1px; }
+  .title-lined { gap: 14px; }
+
+  .soin__price { display: block; margin-top: 4px; }
+  .soin__price > .dot:first-child { display: none; }
+  .booking-block__meta { flex-direction: column; gap: 10px; }
+  .booking-block__meta .sep { display: none; }
+
+  .calendly-inline-widget { height: 1000px; }
+  .form-grid { grid-template-columns: 1fr; gap: 22px; }
+
+  .site-footer__inner { flex-direction: column; gap: 18px; padding-block: 36px; }
+  .footer__address { order: 1; }
+  .footer__phone   { order: 2; }
+  .footer__social  { order: 3; }
+  .footer__legal   { order: 4; }
+  .footer__cta     { order: 5; }
+}
+
+@media (max-width: 560px) {
+  .reasons { grid-template-columns: 1fr; gap: 18px; }
+  .reasons__divider { height: 1px; }
+  .discover__links a { font-size: 23px; }
+}
+
+/* Respect des préférences de réduction des animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .service-card:hover img { transform: none; }
+}
