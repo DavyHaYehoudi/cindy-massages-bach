@@ -77,7 +77,7 @@ Anti-spam en place : champ piège invisible, délai minimal avant envoi, blocage
 Après toute modification de `style.css`, `main.js` ou `contact.js`, augmente le numéro `?v=4` (→ `?v=5`…) dans les balises `<link>` et `<script>` des pages, pour que les visiteurs reçoivent la nouvelle version.
 
 ## 5. Calendly
-L'adresse utilisée est `https://calendly.com/cindynaturo`. Pour ouvrir directement l'unique prestation, remplace-la dans `reserver.html` par le lien de l'événement (par ex. `https://calendly.com/cindynaturo/nom-du-rdv`).
+L'adresse utilisée est `https://calendly.com/cindypantoustier`. Pour ouvrir directement l'unique prestation, remplace-la dans `reserver.html` par le lien de l'événement (par ex. `https://calendly.com/cindypantoustier/nom-du-rdv`).
 Les couleurs (blanc / brun) sont transmises à Calendly, mais leur prise en compte dépend de l'offre Calendly souscrite.
 
 ## 6. Mise en ligne sur Firebase
